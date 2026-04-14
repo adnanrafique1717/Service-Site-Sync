@@ -24,4 +24,28 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
+## Artifacts
+
+### Website (`artifacts/website`)
+- React + Vite app served at `/`
+- **Leverage RCM Solutions** medical billing website
+- Pages: Home, Services, Service Detail (8 service subpages), About, Contact
+- Services (consistent across all pages):
+  - Reduced Denials → `/services/reduced-denials`
+  - Increased Revenue → `/services/increased-revenue`
+  - Bigger Savings → `/services/bigger-savings`
+  - Denial Handling → `/services/denial-handling`
+  - Flexible Pricing → `/services/flexible-pricing`
+  - Dedicated Team → `/services/dedicated-team`
+  - Billing Transparency → `/services/billing-transparency`
+  - Revenue Cycle → `/services/revenue-cycle`
+- Service data centralized in `src/lib/services-data.ts`
+- All "Read More" / "Learn More" buttons link to correct service subpages
+- Footer includes correct service links
+
+### API Server (`artifacts/api-server`)
+- Express 5 API server
+- Routes defined in `src/routes/`
+- Served at `/api`
+
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
